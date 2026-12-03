@@ -4,7 +4,7 @@ COMP 3123 Full Stack Development I – Lab Test 2
 
 A React weather app that shows the **current weather** and a **5-day forecast** for any city, using real-time data from the **OpenWeatherMap API**.
 
-**Live app:** _LIVE_URL_
+**Live app:** https://101569135-comp3123-labtest2.vercel.app
 
 ## Features
 
@@ -72,7 +72,34 @@ Hosted on **Vercel**. The `VITE_OWM_API_KEY` environment variable is set in the 
 
 ## Screenshots
 
-_SCREENSHOTS_
+### 1. Home – current weather for Toronto (loads on start)
+Current weather card with the OpenWeatherMap icon, today's details panel and the 5-day forecast. The background theme follows the weather (cloudy grey here).
+
+![Toronto](screenshots/01_toronto.jpg)
+
+### 2. Search – typing a city (Tokyo)
+Typing in the search box triggers an automatic search through the RxJS debounce stream. Tokyo was at night, so the night theme is applied.
+
+![Search Tokyo](screenshots/02_search_tokyo.jpg)
+
+### 3. °F toggle (Mumbai)
+Quick city button + temperature unit switched to Fahrenheit.
+
+![Fahrenheit](screenshots/03_fahrenheit_mumbai.jpg)
+
+### 4. Error handling – city not found
+Searching for a city that does not exist shows an error message and keeps the last result.
+
+![Error](screenshots/04_error.jpg)
+
+### 5. Responsive mobile layout (London)
+
+![Mobile](screenshots/05_mobile_london.jpg)
+
+### 6. Clear-sky daytime theme (Sydney)
+
+![Sydney](screenshots/06_sydney_clear.jpg)
+
 
 ## Notes / assumptions
 
