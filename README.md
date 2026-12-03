@@ -1,16 +1,82 @@
-# React + Vite
+# 101569135_comp3123_labtest2 – Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+COMP 3123 Full Stack Development I – Lab Test 2
 
-Currently, two official plugins are available:
+A React weather app that shows the **current weather** and a **5-day forecast** for any city, using real-time data from the **OpenWeatherMap API**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live app:** _LIVE_URL_
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Search any city (submit with the button, or just type: an RxJS stream debounces the input and searches automatically)
+- Quick city buttons (Toronto, Vancouver, London, Tokyo, Mumbai, Sydney)
+- Current weather card: day, date, local time, city/country, coordinates, OpenWeatherMap icon, temperature, condition, description, high/low
+- Details panel: feels like, humidity, wind speed + direction, pressure, visibility, cloudiness, max/min temp, sunrise, sunset (in the city's own time zone)
+- 5-day forecast with icons and high/low temperatures
+- °C / °F toggle (the API returns Kelvin, converted in the app)
+- Background theme changes with the weather (clear, clouds, rain, storm, snow, mist, night)
+- Error message for unknown cities, loading state, responsive layout for mobile
+- Montserrat font from Google Fonts
 
-## Expanding the Oxlint configuration
+## API used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+**OpenWeatherMap** (free tier)
+
+- Current weather: `GET https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}`
+- Forecast: `GET https://api.openweathermap.org/data/2.5/forecast?q={city}&appid={API_KEY}`
+- Icons: `https://openweathermap.org/img/wn/{icon}@2x.png`
+
+## React concepts used
+
+| Concept | Where |
+|---|---|
+| `useState` | `App.jsx` (city, unit), `useWeather.js` (weather, forecast, loading, error), `SearchBar.jsx` (input text) |
+| `useEffect` | `useWeather.js` fetches whenever the city changes and unsubscribes on cleanup; `SearchBar.jsx` subscribes to the input stream; `App.jsx` updates the page title |
+| Props | `App` passes `data` and `unit` to `CurrentWeather`, `DetailsPanel`, `Forecast`; `onSearch` and `currentCity` to `SearchBar` |
+| Custom hook | `src/hooks/useWeather.js` |
+| RxJS | `weatherApi.js` wraps axios calls in Observables (`from`, `map`); `useWeather.js` uses `forkJoin` + `catchError`; `SearchBar.jsx` uses a `Subject` with `debounceTime`, `distinctUntilChanged`, `filter` |
+| axios | API calls in `src/services/weatherApi.js` |
+
+## Project structure
+
+```
+src/
+  App.jsx / App.css
+  components/  SearchBar, CurrentWeather, DetailsPanel, Forecast
+  hooks/       useWeather.js
+  services/    weatherApi.js
+  utils/       format.js
+```
+
+## Setup
+
+```bash
+git clone https://github.com/cholohotsauce/101569135_comp3123_labtest2.git
+cd 101569135_comp3123_labtest2
+npm install
+cp .env.example .env      # then put your OpenWeatherMap key in .env
+npm run dev               # http://localhost:5173
+```
+
+`.env`:
+
+```
+VITE_OWM_API_KEY=your_openweathermap_api_key
+```
+
+Build for production with `npm run build`.
+
+## Deployment
+
+Hosted on **Vercel**. The `VITE_OWM_API_KEY` environment variable is set in the Vercel project settings.
+
+## Screenshots
+
+_SCREENSHOTS_
+
+## Notes / assumptions
+
+- The free OpenWeatherMap plan is used, so the forecast comes from the 5-day / 3-hour endpoint and is grouped per day in the app (the reading closest to noon picks the icon).
+- Temperatures come back in Kelvin (as in the sample response) and are converted in `src/utils/format.js`.
+- Times are shown in the searched city's local time using the `timezone` offset from the response.
+- Because this is a front-end only app, the API key is part of the built bundle. That is fine for a free key in a lab, but a real app would call the API through a backend.
